@@ -10,26 +10,36 @@ comments: false # 如果這篇文章需要啟用評論，請設為 true
 
 ---
 ## Text-to-Image
-**News:** [An A.I.-Generated Picture Won an Art Prize. Artists Aren’t Happy.](https://www.nytimes.com/2022/09/02/technology/ai-artificial-intelligence-artists.html)<br>
+#### News: [An A.I.-Generated Picture Won an Art Prize. Artists Aren’t Happy.](https://www.nytimes.com/2022/09/02/technology/ai-artificial-intelligence-artists.html)
 ![](https://static01.nyt.com/images/2022/09/01/business/00roose-1/merlin_212276709_3104aef5-3dc4-4288-bb44-9e5624db0b37-superJumbo.jpg?quality=75&auto=webp)
 
 ---
 ### Diffusion Models
-**Paper:** [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)<br>
+#### Paper: [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752)
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/0*rW_y1kjruoT9BSO0.png)
 
-**Blog:** [Introduction to Diffusion Models for Machine Learning](https://www.assemblyai.com/blog/diffusion-models-for-machine-learning-introduction/)<br>
+#### Blog: [Introduction to Diffusion Models for Machine Learning](https://www.assemblyai.com/blog/diffusion-models-for-machine-learning-introduction/)
 
-Diffusion Models are a method of creating data that is similar to a set of training data. <br>
-They train by destroying the training data through the addition of noise, and then learning to recover the data by reversing this noising process. Given an input image, the Diffusion Model will iteratively corrupt the image with Gaussian noise in a series of timesteps, ultimately leaving pure Gaussian noise, or "TV static".
-![](https://www.assemblyai.com/blog/content/images/size/w1000/2022/06/image-5.png)
-The Diffusion Model will then work backwards, learning how to isolate and remove the noise at each timestep, undoing the destruction process that just occurred.<br>
-Once trained, the model can then be "split in half", and we can start from randomly sampled Gaussian noise which we use the Diffusion Model to gradually denoise in order to generate an image.
-![](https://www.assemblyai.com/blog/content/images/size/w1000/2022/06/image-4.png)
+### [Introduction to Diffusion Models](https://huggingface.co/learn/computer-vision-course/en/unit5/generative-models/diffusion-models/introduction)
+Major Variants of Diffusion models: <br>
+
+#### Denoising diffusion probabilistic models (DDPMs):
+DDPMs are models that employ latent variables to estimate the probability distribution. From this point of view, DDPMs can be viewed as a special kind of variational auto-encoders (VAEs), where the forward diffusion stage corresponds to the encoding process inside VAE, while the reverse diffusion stage corresponds to the decoding process.
+
+#### Noise conditioned score networks (NCSNs):
+It is based on training a shared neural network via score matching to estimate the score function (defined as the gradient of the log density) of the perturbed data distribution at different noise levels.
+
+#### Stochastic differential equations (SDEs):
+It represents an alternative way to model diffusion, forming the third subcategory of diffusion models. Modeling diffusion via forward and reverse SDEs leads to efficient generation strategies as well as strong theoretical results. This can be viewed as a generalization over DDPMs and NCSNs.
+![](https://huggingface.co/datasets/hwaseem04/Documentation-files/resolve/main/CV-Course/diffusion-sub-categories.png)
+
+---
+### [Understanding Diffusion Models: An Essential Guide for AEC Professionals](https://developer.nvidia.com/blog/understanding-diffusion-models-an-essential-guide-for-aec-professionals/)
+![](https://developer-blogs.nvidia.com/wp-content/uploads/2024/07/diffusion-model-building.gif)
 
 ---
 ### [Midjourney](https://www.midjourney.com/)
-**[Model Versions](https://docs.midjourney.com/docs/model-versions)** <br>
+#### [Model Versions](https://docs.midjourney.com/docs/model-versions)
 Version 6.1 was released on July 30, 2024 as the new default model. It produces more coherent images with more precise details and textures, and generates images approximately 25% faster than Version 6.<br>
 <p>
 <img width="50%" height="50%" src="https://cdn.document360.io/3040c2b6-fead-4744-a3a9-d56d621c6c7e/Images/Documentation/poppies-v6-1.png">
@@ -53,8 +63,8 @@ Version 6.1 was released on July 30, 2024 as the new default model. It produces 
 
 ### [DALL.E](https://openai.com/blog/dall-e/)
 DALL·E is a 12-billion parameter version of GPT-3 trained to generate images from text descriptions, using a dataset of text–image pairs. <br>
-**Paper:** [Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092)<br> 
-**Code:** [openai/DALL-E](https://github.com/openai/DALL-E)<br>
+#### Paper: [Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092)
+#### Code: [openai/DALL-E](https://github.com/openai/DALL-E)
 The overview of DALL-E could be illustrated as below. It contains two components: for image, VQGAN (vector quantized GAN) is used to map the 256x256 image to a 32x32 grid of image token and each token has 8192 possible values; then this token is combined with 256 BPE=encoded text token is fed into to train the autoregressive transformer. The text token is set to 256 by maximal.
 <p><img width="50%" height="50%" src="https://raw.githubusercontent.com/zhangtemplar/zhangtemplar.github.io/master/uPic/2022_09_30_16_08_31_105325789-46d94700-5bcd-11eb-9c91-818e8b5d6a35.jpeg"></p>
 
@@ -67,20 +77,20 @@ The overview of DALL-E could be illustrated as below. It contains two components
 ### [How Does DALL·E 2 Work?](https://medium.com/augmented-startups/how-does-dall-e-2-work-e6d492a2667f)
 Compared to DALL·E’s 12-billion parameters, DALL·E 2 works on a 3.5-billion parameter model and another 1.5-billion parameter model to enhance the resolution of its images.
 
-**DALL·E 2 image generation process** <br>
+#### DALL·E 2 image generation process
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*w2W7tw7LtDOvToKNPE34lw.png)
 
-**CLIP Training** <br>
+#### CLIP Training
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*I0VlIbh5eMXBQ2UysUvmSA.gif)
 
-**Diffusion Models** <br>
+#### Diffusion Models
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*bcpdCHJOmQ_05rbq_EIYCg.gif)
 Diffusion models are transformer-based generative models. They take a piece of data, for example, a photo, and gradually add noise over timesteps, until it is not recognizable. And from that point, they try to reconstruct the image to its original form. In doing so, they learn how to generate images or any other kind of data.
 
 ---
 ### [LAION-5B Dataset](https://laion.ai/blog/laion-5b/)
 5.85 billion CLIP-filtered image-text pairs<br>
-**Paper:** [LAION-5B: An open large-scale dataset for training next generation image-text models](https://arxiv.org/abs/2210.08402)<br>
+#### Paper: [LAION-5B: An open large-scale dataset for training next generation image-text models](https://arxiv.org/abs/2210.08402)
 ![](https://lh5.googleusercontent.com/u4ax53sZ0oABJ2tCt4FH6fs4V6uUQ_DRirV24fX0EPpGLMZrA8OlknEohbC0L1Nctvo7hLi01R4I0a3HCfyUMnUcCm76u86ML5CyJ-5boVk_8E5BPG5Z2eeJtPDQ00IhVE-camk4)
 
 ---
@@ -162,6 +172,15 @@ Scalable Single-Stream DiT (S3-DiT) architecture<br>
 * Z-Image 提出的 D-DMD（Decoupled Distribution Matching Distillation）演算法，實現高品質的少步數生成 。
 
 ---
+### [MiniMAX H3](https://github.com/MiniMax-AI/MiniMax-H3)
+#### Paper: [Minimax H3 Restyle: Taming 33B Video Generation Models for Content-Preserving Style Transfer](https://arxiv.org/html/2612.20806v2)
+
+---
+#### Paper: [Can MiniMax-H3 Reason About the Physical World? An Evaluation of Omni-Modal Generative Model](https://arxiv.org/html/2609.18323v1)
+![](https://arxiv.org/html/2609.18323v1/fig1.png)
+
+---
+## Tools
 ### [ComfyUI](https://github.com/comfyanonymous/ComfyUI)
 [ComfyUI download](https://www.comfy.org/zh-cn/download)<br>
 
@@ -182,108 +201,142 @@ Scalable Single-Stream DiT (S3-DiT) architecture<br>
 <iframe width="970" height="546" src="https://www.youtube.com/embed/76XDPC_E4mI" title="AI真的在思考了！NVIDIA Chrono Edit深度教程：从图片编辑到世界模拟" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ---
-## Text-to-3D
+## AIGC Prompts
+### [AI-pose Gallery](https://ai-pose-gallery.anhao.app/)
 
+#### 東方水墨藝術旗袍人像
+```
+9:16直式高級東方水墨藝術旗袍電影人像，主題「潑墨山河・蒼煙遠影」。
+26歲成年東方女性，氣質清冷沉靜、空靈高遠。精緻立體鵝蛋臉，清透鳳眼，淡然神情。霧灰暈染眼妝、細緻黑色眼線、低飽和豆沙唇。黑色長髮鬆散側盤，幾縷髮絲自然垂落，銀色水滴髮簪。
+身穿月白與深墨拼色水墨藝術旗袍，霧面真絲與半透明紗質，斜襟立領、無袖修身。衣身以濃淡潑墨筆觸繪出遠山與流水，墨色從肩部向裙襬自然暈染，搭配不規則漸層薄紗側片與俐落側開衩。
+身體微側，左手輕提紗片，右手自然垂落，目光平視遠方。場景為極簡水墨空間，背景暈染遠山與留白宣紙肌理，地面淺水倒影。柔和側光與薄霧，真實絲綢與肌膚質感，七分身構圖，高級藝術時尚攝影。
+負面提示詞：多手指、少手指、手指融合、手部畸形、多手、錯誤解剖、過度水墨遮蓋人物、背景雜亂、動漫、Q版、塑膠皮膚、模糊、低畫質。
+```
+![](https://github.com/rkuo2000/AI-course/blob/main/assets/images/MetaImage_SplashInk_Portrait.webp?raw=true)
+
+---
+## Text-to-3D
+### Advances in 3D Generation : A Survey
+#### Paper: [Advances in 3D Generation: A Survey](https://arxiv.org/html/2401.17807v1)
+
+---
 ### Shap-E
-**Paper:** [Shap-E: Generating Conditional 3D Implicit Functions](https://arxiv.org/abs/2305.02463)<br>
-**Code:** [https://github.com/openai/shap-e](https://github.com/openai/shap-e)<br>
-**Kaggle:** [https://www.kaggle.com/rkuo2000/shap-e](https://www.kaggle.com/rkuo2000/shap-e)<br>
+#### Paper: [Shap-E: Generating Conditional 3D Implicit Functions](https://arxiv.org/abs/2305.02463)
+#### Code: [https://github.com/openai/shap-e](https://github.com/openai/shap-e)
+#### Kaggle: [https://www.kaggle.com/rkuo2000/shap-e](https://www.kaggle.com/rkuo2000/shap-e)
 
 ---
 ### [MVdiffusion](https://mvdiffusion.github.io/)
-**Paper:** [MVDiffusion: Enabling Holistic Multi-view Image Generation with Correspondence-Aware Diffusion](https://arxiv.org/abs/2307.01097)<br>
-**Code:** [https://github.com/Tangshitao/MVDiffusion](https://github.com/Tangshitao/MVDiffusion)<br>
+#### Paper: [MVDiffusion: Enabling Holistic Multi-view Image Generation with Correspondence-Aware Diffusion](https://arxiv.org/abs/2307.01097)
+#### Code: [https://github.com/Tangshitao/MVDiffusion](https://github.com/Tangshitao/MVDiffusion)
 ![](https://github.com/Tangshitao/MVDiffusion/raw/main/assets/teaser.gif)
 
 ---
 ### [MVDream](https://mv-dream.github.io/)
-**Paper:** [MVDream: Multi-view Diffusion for 3D Generation](https://arxiv.org/abs/2308.16512)<br>
-**Code:** [https://github.com/bytedance/MVDream](https://github.com/bytedance/MVDream)<br>
-**Kaggle:** [https://www.kaggle.com/rkuo2000/mvdream](https://www.kaggle.com/rkuo2000/mvdream)<br>
+#### Paper: [MVDream: Multi-view Diffusion for 3D Generation](https://arxiv.org/abs/2308.16512)
+#### Code: [https://github.com/bytedance/MVDream](https://github.com/bytedance/MVDream)
+#### Kaggle: [https://www.kaggle.com/rkuo2000/mvdream](https://www.kaggle.com/rkuo2000/mvdream)
 ![](https://mv-dream.github.io/static/architecture.jpg)
 
 ---
 ### [3D-GPT](https://chuny1.github.io/3DGPT/3dgpt.html)
-**Paper:** [3D-GPT: Procedural 3D Modeling with Large Language Models](https://arxiv.org/abs/2310.12945)<br>
+#### Paper: [3D-GPT: Procedural 3D Modeling with Large Language Models](https://arxiv.org/abs/2310.12945)
 ![](https://chuny1.github.io/3DGPT/static/images/main.png)
 
 ---
-### Advances in 3D Generation : A Survey
-**Paper:** [Advances in 3D Generation: A Survey](https://arxiv.org/html/2401.17807v1)
+### [Edify 3D](https://research.nvidia.com/labs/cosmos-lab/edify-3d/)
+#### Paper: [Edify 3D: Scalable High-Quality 3D Asset Generation](https://arxiv.org/html/2411.07135v1)
+
+<iframe width="1289" height="725" src="https://www.youtube.com/embed/AJWTUvXA0Wc" title="Immersive Desert World -- From Idea to 3D Scene in Three Minutes | NVIDIA Research" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ---
-### [AssetGen](https://assetgen.github.io/)
-**Paper:** [Meta 3D AssetGen: Text-to-Mesh Generation with High-Quality Geometry, Texture, and PBR Materials]
-(https://scontent-tpe1-1.xx.fbcdn.net/v/t39.2365-6/449707112_509645168082163_2193712134508658234_n.pdf?_nc_cat=111&ccb=1-7&_nc_sid=3c67a6&_nc_ohc=5bSbn3KaluAQ7kNvgFbjbd7&_nc_ht=scontent-tpe1-1.xx&oh=00_AYBM_JROjIFPbm8vwphinNrr4x1bUEFOeLV5iYsR6l_0rA&oe=668B3191)<br>
-![](https://assetgen.github.io/static/teaser/overview.jpg)
-**Paper:** [Meta 3D Gen](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://scontent-tpe1-1.xx.fbcdn.net/v/t39.2365-6/449707112_509645168082163_2193712134508658234_n.pdf?_nc_cat=111&ccb=1-7&_nc_sid=3c67a6&_nc_ohc=5bSbn3KaluAQ7kNvgFbjbd7&_nc_ht=scontent-tpe1-1.xx&oh=00_AYBM_JROjIFPbm8vwphinNrr4x1bUEFOeLV5iYsR6l_0rA&oe=668B3191)
+### [Tripo3D](https://studio.tripo3d.ai/)
 
 ---
-### AI-Render 
-Stable Diffusion in Blender<br>
-**Code:** [https://github.com/benrugg/AI-Render](https://github.com/benrugg/AI-Render)<br>
-<iframe width="1115" height="627" src="https://www.youtube.com/embed/PXBXix2WzX4" title="AI Render - Stable Diffusion in Blender - FREE Add-on" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-shareDiffusion Transformers with Representation Autoencoders" allowfullscreen></iframe>
-<iframe width="1115" height="627" src="https://www.youtube.com/embed/tmyln5bwnO8" title="AI Render Tutorial - Stable Diffusion Add-on for Blender" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-<iframe width="1115" height="627" src="https://www.youtube.com/embed/zPqJUrfKuqs" title="AI Is Getting Out of Control in Blender | ControlNet" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+### GATOR
+#### Paper: [GATOR: Generative and Agentic 3D Object Reconstruction From Casual Images](https://arxiv.org/html/2610.11215v1)
+![](https://arxiv.org/html/2610.11215v1/model_overview.png)
 
 ---
 ## Image-to-3D
 
-### Zero123++
-**Blog:** [Stable Zero123](https://stability.ai/news/stable-zero123-3d-generation)<br>
-**Paper:** [Zero123++: a Single Image to Consistent Multi-view Diffusion Base Model](https://arxiv.org/abs/2310.15110)<br>
-**Code:** [https://github.com/SUDO-AI-3D/zero123plus](https://github.com/SUDO-AI-3D/zero123plus)<br>
-**Kaggle:** [https://www.kaggle.com/code/rkuo2000/zero123plus](https://www.kaggle.com/code/rkuo2000/zero123plus)<br>
-**Kaggle:** [https://www.kaggle.com/code/rkuo2000/zero123-controlnet](https://www.kaggle.com/code/rkuo2000/zero123-controlnet)<br>
+### [Zero123++](https://stability.ai/news-updates/stable-zero123-3d-generation)
+#### Paper: [Zero123++: a Single Image to Consistent Multi-view Diffusion Base Model](https://arxiv.org/abs/2310.15110)
+#### Code: [https://github.com/SUDO-AI-3D/zero123plus](https://github.com/SUDO-AI-3D/zero123plus)
+
+#### Kaggle: [https://www.kaggle.com/code/rkuo2000/zero123plus](https://www.kaggle.com/code/rkuo2000/zero123plus)
+#### Kaggle: [https://www.kaggle.com/code/rkuo2000/zero123-controlnet](https://www.kaggle.com/code/rkuo2000/zero123-controlnet)
 
 ---
 ### TripoSR
-**Blog**: [Introducing TripoSR: Fast 3D Object Generation from Single Images](https://stability.ai/news/triposr-3d-generation)<br>
-**Paper**: [LRM: Large Reconstruction Model for Single Image to 3D](https://yiconghong.me/LRM/)<br>
-**Code**: [https://github.com/VAST-AI-Research/TripoSR](https://github.com/VAST-AI-Research/TripoSR)<br>
-`python run.py examples/chair.png --output-dir output/`<br>
-![](https://yiconghong.me/LRM/static/images/img2nerf_model_figure.jpg)
+#### Paper: [TripoSR: Fast 3D Object Reconstruction from a Single Image](https://arxiv.org/html/2403.02151v1)
+#### Code: [https://github.com/VAST-AI-Research/TripoSR](https://github.com/VAST-AI-Research/TripoSR)
+![](https://arxiv.org/html/2403.02151v1/teaser-results.png)
+
+---
+### Direct3D
+#### Paper: [Direct3D: Scalable Image-to-3D Generation via 3D Latent Diffusion Transformer](https://arxiv.org/html/2405.14832v2)
+![](https://arxiv.org/html/2405.14832v2/pipeline_final.png)
 
 ---
 ### Hi3D
-**Paper**: [Hi3D: Pursuing High-Resolution Image-to-3D Generation with Video Diffusion Models](https://arxiv.org/html/2409.07452v1)<br>
-**Code**: [https://github.com/yanghb22-fdu/Hi3D-Official](https://github.com/yanghb22-fdu/Hi3D-Official)<br>
+#### Paper: [Hi3D: Pursuing High-Resolution Image-to-3D Generation with Video Diffusion Models](https://arxiv.org/html/2409.07452v1)
+#### Code: [https://github.com/yanghb22-fdu/Hi3D-Official](https://github.com/yanghb22-fdu/Hi3D-Official)
 ![](https://github.com/yanghb22-fdu/Hi3D-Official/raw/main/asserts/pipeline.png)
 ![](https://github.com/yanghb22-fdu/Hi3D-Official/raw/main/asserts/demo01.gif)
 
 ---
 ### Depth Pro
-**Paper:** [Depth Pro: Sharp Monocular Metric Depth in Less Than a Second](https://arxiv.org/abs/2410.02073)<br>
-**Code:** [https://github.com/apple/ml-depth-pro](https://github.com/apple/ml-depth-pro)<br>
+#### Paper: [Depth Pro: Sharp Monocular Metric Depth in Less Than a Second](https://arxiv.org/abs/2410.02073)
+#### Code: [https://github.com/apple/ml-depth-pro](https://github.com/apple/ml-depth-pro)
 ![](https://github.com/apple/ml-depth-pro/raw/main/data/depth-pro-teaser.jpg)
 
 ---
+### TripoSG
+### Paper: [TripoSG: High-Fidelity 3D Shape Synthesis using Large-Scale Rectified Flow Models](https://arxiv.org/html/2502.06608v3)
+![](https://arxiv.org/html/2502.06608v3/pipeline.png)
+
+---
 ### Hunyuan3D
-**Paper**: [Hunyuan3D 2.5: Towards High-Fidelity 3D Assets Generation with Ultimate Details](https://arxiv.org/abs/2506.16504)<br>
-**Code**: [https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)<br>
+#### Paper: [Hunyuan3D 2.5: Towards High-Fidelity 3D Assets Generation with Ultimate Details](https://arxiv.org/abs/2506.16504)
+#### Code: [https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)
 ![](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/raw/main/assets/images/pipeline.png)
 
 ---
 ### Depth Anything
-**Paper**: [Depth Anything 3: Recovering the Visual Space from Any Views](https://arxiv.org/abs/2511.10647)<br>
-**Github**: [https://github.com/ByteDance-Seed/depth-anything-3](https://github.com/ByteDance-Seed/depth-anything-3)<br>
+#### Paper: [Depth Anything 3: Recovering the Visual Space from Any Views](https://arxiv.org/abs/2511.10647)
+#### Github: [https://github.com/ByteDance-Seed/depth-anything-3](https://github.com/ByteDance-Seed/depth-anything-3)
 ![](https://github.com/ByteDance-Seed/Depth-Anything-3/raw/main/assets/images/demo320-2.gif)
 ![](https://arxiv.org/html/2511.10647v1/figs/pdfs/pipeline.png)
 
 ---
-### AnyDepth
-**Paper**: [AnyDepth: Depth Estimation Made Easy](https://arxiv.org/html/2601.02760v1)<br>
-**Github**: [https://github.com/AIGeeksGroup/AnyDepth](https://github.com/AIGeeksGroup/AnyDepth)<br>
-![](https://github.com/AIGeeksGroup/AnyDepth/raw/main/assets/teaser.png)
-![](https://github.com/AIGeeksGroup/AnyDepth/raw/main/assets/anydepth.png)
+### SAM 3D
+#### Paper: [SAM 3D: 3Dfy Anything in Images](https://arxiv.org/html/2511.16624v2)
+#### Code: [https://github.com/facebookresearch/sam-3d-objects](https://github.com/facebookresearch/sam-3d-objects)
+![](https://github.com/facebookresearch/sam-3d-objects/raw/main/doc/kidsroom_transparent.gif)
 
 ---
-### SAM 3D
-**Code**: [https://github.com/facebookresearch/sam-3d-objects](https://github.com/facebookresearch/sam-3d-objects)<br>
-![](https://github.com/facebookresearch/sam-3d-objects/raw/main/doc/kidsroom_transparent.gif)
+### TRELLIS.2
+#### Paper: [Native and Compact Structured Latents for 3D Generation](https://arxiv.org/html/2512.14692v1)
+#### Code: [https://github.com/microsoft/trellis.2](https://github.com/microsoft/trellis.2)
+![](https://arxiv.org/html/2512.14692v1/overview_v5.png)
+![](https://arxiv.org/html/2512.14692v1/representation.png)
+![](https://arxiv.org/html/2512.14692v1/scvae_v3.png)
+![](https://arxiv.org/html/2512.14692v1/results_v4.png)
+
+---
+### [Pixel3D](https://pixal3d.ai/)
+#### Paper: [Pixal3D: Pixel-Aligned 3D Generation from Images](https://arxiv.org/html/2605.10922v1)
+![](https://arxiv.org/html/2605.10922v1/pixal3d_pipeline.png)
+
+---
+### Flux3D
+#### Paper: [FLUX3D: High-Fidelity 3D Gaussian Generation with Diffusion-Aligned Sparse Representation](https://arxiv.org/html/2606.24874v1)
+![](https://arxiv.org/html/2606.24874v1/pipeline.png)
 
 <br>
 <br>
 
 *This site was last updated {{ site.time | date: "%B %d, %Y" }}.*
+
 
